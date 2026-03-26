@@ -30,11 +30,12 @@ class PDO(PdoBase):
         self.tx = tpdo.map
 
         self.map = {}
-        # the object 0x1A00 equals to key '1' so we remove 1 from the key
+        # RPDO mapping records: 0x1600-0x17FF (CiA 301)
         for key, value in self.rx.items():
-            self.map[0x1A00 + (key - 1)] = value
-        for key, value in self.tx.items():
             self.map[0x1600 + (key - 1)] = value
+        # TPDO mapping records: 0x1A00-0x1BFF (CiA 301)
+        for key, value in self.tx.items():
+            self.map[0x1A00 + (key - 1)] = value
 
 
 class RPDO(PdoBase):
